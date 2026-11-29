@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Aline!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="bgm" loop>
+    <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="document.getElementById('bgm').play()">
+    Play Music 🎵
+</button>
+
+    <div class="floating-decoration">🎈</div>
+<div class="floating-decoration">⭐</div>
+<div class="floating-decoration">🎂</div>
+<div class="floating-decoration">🎉</div>
+
+    <div class="main-container">
+        <div class="decoration">♡ ✿ ♡</div>
+
+        <p class="small-heading">SOMETHING FOR YOU</p>
+
+        <h1>Happy Birthday,<br><span>Aline</span></h1>
+
+        <p class="main-message">
+            Hi so i made this whole ass html file for
+            your birthday because you are my friend. SO YOU BETTER BE GRATEFUL to me ok. Ok
+            <br><br>
+            Btw I put some thought into
+            some of these so I hope you like the shit I made, I will kill u if not. You better say thank you to ME.
+            Aren't I just the kindest friend ever?
+        </p>
+
+        <div class="gifts">
+            <a href="gift1.html" class="gift-card">
+                <div class="gift-icon">📼</div>
+                <h3>gift 1</h3>
+                <p>video to celebrate</p>
+            </a>
+
+            <a href="gift2.html" class="gift-card">
+                <div class="gift-icon">💐</div>
+                <h3>gift 2</h3>
+                <p>open this shit</p>
+            </a>
+
+            <a href="gift3.html" class="gift-card">
+                <div class="gift-icon">💌</div>
+                <h3>gift 3</h3>
+                <p>im serious here</p>
+            </a>
+    <!-- GIFT 4 -->
+<a href="gift4.html" class="gift-card" id="gift4-card">
+    <div class="gift-icon">🎂</div>
+    <h3>gift 4</h3>
+    <p>blow out your fucking candles</p>
+</a>
+
+<!-- GIFT 5 -->
+<a href="gift5.html" class="gift-card">
+    <div class="gift-icon">🎮</div>
+    <h3>gift 5</h3>
+    <p>a minigame</p>
+</a>
+
+        <p class="footer"> be grateful i learned css last year </p>
+    </div>
+
+    <script>
+    if (localStorage.getItem("gift4Completed") === "true") {
+        const gift4 = document.getElementById("gift4-card");
+
+        if (gift4) {
+            gift4.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>

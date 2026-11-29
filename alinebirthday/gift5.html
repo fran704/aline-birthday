@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Whack yourself </title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .game-container {
+            max-width: 500px;
+            margin: 25px auto;
+            padding: 20px;
+            background: #fff4f8;
+            border: 3px solid #ffc5d8;
+            border-radius: 25px;
+        }
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #d66c91;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px auto;
+        }
+
+        .hole {
+            height: 115px;
+            background: #e9b4c9;
+            border-radius: 50%;
+            border: 5px solid #d994b1;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mole {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            animation: popUp 0.2s ease-out;
+            cursor: pointer;
+        }
+
+        .rainbow {
+            font-size: 3rem;
+            animation: popUp 0.2s ease-out;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        @keyframes popUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .game-button {
+            background: #ff9dbb;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 25px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        .game-button:hover {
+            background: #f47fa5;
+            transform: scale(1.05);
+        }
+
+        #game-message {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #d66c91;
+            min-height: 30px;
+        }
+
+        .instructions {
+            color: #a76b83;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 400px) {
+            .hole {
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>whack yourself</h1>
+
+    <p class="instructions">
+        Click the gay idiot when she appears
+        <br>
+        BUT DON'T CLICK THE RAINBOW OR ELSE YOU'RE GAY.
+    </p>
+
+    <div class="game-container">
+
+        <div class="scoreboard">
+            <div>Score: <span id="score">0</span></div>
+            <div>Time: <span id="time">30</span>s</div>
+        </div>
+
+        <div class="game-grid" id="game-grid">
+
+            <div class="hole" data-index="0"></div>
+            <div class="hole" data-index="1"></div>
+            <div class="hole" data-index="2"></div>
+
+            <div class="hole" data-index="3"></div>
+            <div class="hole" data-index="4"></div>
+            <div class="hole" data-index="5"></div>
+
+            <div class="hole" data-index="6"></div>
+            <div class="hole" data-index="7"></div>
+            <div class="hole" data-index="8"></div>
+
+        </div>
+
+        <p id="game-message">Ready to play?</p>
+
+        <button class="game-button" id="start-button" onclick="startGame()">
+            Start Game!
+        </button>
+
+        <div id="result" style="display:none;">
+            <h2>Game Over! 🎉</h2>
+            <p id="final-score"></p>
+            <p id="final-message"></p>
+
+            <button class="game-button" onclick="startGame()">
+                Play Again!
+            </button>
+        </div>
+
+    </div>
+
+    <button class="game-button" onclick="window.location.href='index.html'">
+        Back to Gifts
+    </button>
+
+    <script>
+        const holes = document.querySelectorAll(".hole");
+
+        const scoreDisplay = document.getElementById("score");
+        const timeDisplay = document.getElementById("time");
+        const message = document.getElementById("game-message");
+        const startButton = document.getElementById("start-button");
+        const result = document.getElementById("result");
+
+        let score = 0;
+        let timeLeft = 30;
+        let gameRunning = false;
+        let activeHole = null;
+        let activeType = null;
+
+        let gameTimer;
+        let popTimer;
+
+        // SOUND EFFECTS
+let audioContext;
+
+function playWhackSound() {
+    if (!audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "triangle";
+
+    oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(
+        120,
+        audioContext.currentTime + 0.15
+    );
+
+    gain.gain.setValueAtTime(0.5, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.18
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.18);
+}
+
+function playEndSound() {
+    if (!audioContext) return;
+
+    const notes = [523.25, 392, 329.63, 261.63];
+
+    notes.forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        const startTime = audioContext.currentTime + index * 0.18;
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(0.2, startTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            startTime + 0.3
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(startTime);
+        oscillator.stop(startTime + 0.3);
+    });
+}
+
+        function clearHoles() {
+            holes.forEach(hole => {
+                hole.innerHTML = "";
+            });
+
+            activeHole = null;
+            activeType = null;
+        }
+
+        function showTarget() {
+            if (!gameRunning) return;
+
+            clearHoles();
+
+            const randomIndex = Math.floor(
+                Math.random() * holes.length
+            );
+
+            const hole = holes[randomIndex];
+
+            // Aline appears more often than the rainbow.
+            const isRainbow = Math.random() < 0.18;
+
+            if (isRainbow) {
+                const rainbow = document.createElement("div");
+
+                rainbow.className = "rainbow";
+                rainbow.textContent = "🌈";
+
+                hole.appendChild(rainbow);
+
+                activeType = "rainbow";
+            } else {
+                const image = document.createElement("img");
+
+                image.src = "aline.jpg";
+                image.alt = "Aline";
+                image.className = "mole";
+
+                hole.appendChild(image);
+
+                activeType = "aline";
+            }
+
+            activeHole = hole;
+
+            popTimer = setTimeout(() => {
+                if (gameRunning) {
+                    showTarget();
+                }
+            }, 850);
+        }
+
+        holes.forEach(hole => {
+            hole.addEventListener("click", function () {
+
+                if (!gameRunning) return;
+
+                if (hole !== activeHole) return;
+
+         if (activeType === "aline") {
+
+    score++;
+
+    playWhackSound(); // PLAY BONK SOUND
+
+    scoreDisplay.textContent = score;
+    message.textContent = "+1 point for hitting yourself";
+
+    showTarget();
+
+                } else if (activeType === "rainbow") {
+
+                    message.textContent = "OH NO! You hit the rainbow. You are gay nowß";
+
+                    endGame();
+                }
+            });
+        });
+
+        function startGame() {
+            if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+if (audioContext.state === "suspended") {
+    audioContext.resume();
+}
+
+            clearInterval(gameTimer);
+            clearTimeout(popTimer);
+
+            score = 0;
+            timeLeft = 30;
+            gameRunning = true;
+
+            scoreDisplay.textContent = score;
+            timeDisplay.textContent = timeLeft;
+
+            message.textContent = "DIE!!";
+
+            result.style.display = "none";
+            startButton.style.display = "none";
+
+            showTarget();
+
+            gameTimer = setInterval(() => {
+
+                timeLeft--;
+
+                timeDisplay.textContent = timeLeft;
+
+                if (timeLeft <= 0) {
+                    endGame();
+                    
+                }
+
+            }, 1000);
+        }
+
+        function endGame() {
+
+            gameRunning = false;
+                    playEndSound();
+            
+
+            if (!gameRunning) return;
+
+            gameRunning = false;
+
+            clearInterval(gameTimer);
+            clearTimeout(popTimer);
+
+            clearHoles();
+
+            startButton.style.display = "none";
+            result.style.display = "block";
+
+            document.getElementById("final-score").textContent =
+                "You scored " + score + " points!";
+
+            if (score >= 20) {
+                document.getElementById("final-message").textContent =
+                    "Good job being unemployed.";
+            } else if (score >= 10) {
+                document.getElementById("final-message").textContent =
+                    "You're amazing";
+            } else {
+                document.getElementById("final-message").textContent =
+                    "You suck bro";
+            }
+
+            message.textContent = "Thanks for playing hope u had fun";
+        }
+    </script>
+
+</body>
+</html>

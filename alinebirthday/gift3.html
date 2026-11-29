@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift 3 - Letter </title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .age-box {
+            background: #fffafa;
+            border: 1px solid #f0dadd;
+            padding: 35px 20px;
+            border-radius: 20px;
+            max-width: 430px;
+            margin: 35px auto;
+        }
+
+        .age-box h2 {
+            font-family: 'Playfair Display', serif;
+            color: #805c66;
+            margin-bottom: 15px;
+        }
+
+        .age-box input {
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .letter {
+            display: none;
+            max-width: 650px;
+            margin: 40px auto;
+            text-align: left;
+            background: #fffafa;
+            padding: 35px;
+            border: 1px solid #f0dadd;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(180, 130, 140, 0.1);
+            animation: appear 1s ease;
+        }
+
+        .letter h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #c98798;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .letter p {
+            font-size: 13px;
+            line-height: 2.2;
+            color: #896f75;
+            margin-bottom: 18px;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .photo-gallery img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 5px solid white;
+            box-shadow: 0 3px 12px #e9cbd0;
+        }
+
+        .photo-gallery img:last-child {
+            grid-column: span 2;
+            height: 220px;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px !important;
+            color: #c98798 !important;
+            text-align: right;
+            font-style: italic;
+        }
+
+        .error {
+            color: #bd8292;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 500px) {
+            .letter {
+                padding: 22px;
+            }
+
+            .photo-gallery img {
+                height: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <div class="decoration">🎂🎂🎂</div>
+
+        <p class="small-heading">ANOTHER FUCKING SURPRISE FOR YOU</p>
+
+        <h1>A Letter <span>For You</span></h1>
+
+        <div class="age-box" id="ageBox">
+
+            <h2>Before we begin...</h2>
+
+            <p class="main-message">
+                How old are you now?
+            </p>
+
+            <input
+                type="number"
+                id="ageInput"
+                placeholder="Enter your age"
+                min="1"
+                max="120"
+            >
+
+            <br>
+
+            <button onclick="openLetter()">
+                Open your letter
+            </button>
+
+            <p class="error" id="error"></p>
+
+        </div>
+
+        <div class="letter" id="letter">
+
+            <h2>DEAR Aline,</h2>
+
+            <p>
+                Happy birthday, Aline!
+                First and foremost, I want to wish you the happiest
+                birthday. I hope today reminds you of how special
+                you are and how much you deserve to be appreciated.
+                Another year has passed, and here you are, growing,
+                learning, and becoming an even more wonderful(?) person.
+            </p>
+
+            <p>
+                Wow. It's like just yesterday I met you on that purp
+                app and now it's been a year. Like, you were only
+                15 when I first met you. And you're 17 now. How does that
+                work? Anyways. You're an unc, AND I will continue to be
+                here to watch how you decompose over time
+            </p>
+
+            <p>
+                You know? Life is hard, yes, you're struggling a lot with
+                college I see. But I'll always be your friend that will
+                stay through every obstacle you face. Even if one day you
+                hit rock bottom, just remember that I'll always be here.
+                And same thing for when you reach your highest. Like, bro
+                when you're rich don't forget about me either like if you do
+                I am going to find you and gut you to death. Just kidding.
+            </p>
+
+            <p>
+                But seriously don't let anything change you. Like, fame, money,
+                idk. Always stay humble and never forget where you came from.
+                So, you're approaching the end of this letter and idrk what else to say.
+                I guess I'll say thank you? For still being my friend even after
+                everything? Like, I can be insufferable at times, yes, but you don't
+                really care, so, thanks for letting me be annoying and shit
+            </p>
+
+            <p>
+                So yeah I made this entire thing in HTML. like it was all formatted html,
+                well idrk how to do much like, i'm not a nerd like you about code.
+                Like i only used vscode to make this. I tried to make something
+                with like python but I got lazy to understand and just used HTML
+            </p>
+
+            <p>
+                Anyways, I ran out of things to say now. So Happy Birthday! I hope
+                today won't be boring for you, and everything today goes your way. like,
+                I wish you a really good day. I'm sending this around 12:00 AM for you so I'm
+                not quite sure if you'll be asleep by then, but you probably will. So you'll read
+                this in the morning and be like "wow". And you better thank me for this
+            </p>
+
+            <div class="photo-gallery">
+
+                <img
+                    src="https://plus.unsplash.com/premium_photo-1663839412026-51a44cfadfb8?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="bday cake"
+                >
+
+                <img
+                    src="https://plus.unsplash.com/premium_photo-1681488068521-8912e7d5d5fd?q=80&w=1483&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="balloons"
+                >
+
+                <img
+                    src="https://images.unsplash.com/photo-1581864353095-ec9ced350147?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="fuck you"
+                >
+
+            </div>
+
+            <p style="text-align:center; color:#c98798;">
+                🎂🎂🎂
+            </p>
+
+            <p class="signature">
+                Best regards,<br>
+                FRANZ
+            </p>
+
+        </div>
+
+        <a href="index.html" class="back">← Back</a>
+
+    </div>
+
+    <script>
+        function openLetter() {
+
+            const age = document.getElementById("ageInput").value;
+            const error = document.getElementById("error");
+
+            if (age === "" || age < 1 || age > 120) {
+                error.textContent = "Please enter a valid age first dumbass";
+                return;
+            }
+
+            document.getElementById("ageBox").style.display = "none";
+
+            const letter = document.getElementById("letter");
+            letter.style.display = "block";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+</body>
+</html>

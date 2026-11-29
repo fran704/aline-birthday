@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>spinning flowers</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.bouquet-spin {
+    perspective: 1000px;
+    animation:
+        bouquetBloom 3s ease-out forwards,
+        bouquet3DSpin 5s ease-in-out 3s infinite;
+    transform-style: preserve-3d;
+}
+
+@keyframes bouquet3DSpin {
+    0% {
+        transform: rotateY(0deg) scale(1);
+    }
+
+    100% {
+        transform: rotateY(360deg) scale(1);
+    }
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.bouquet-section {
+    padding: 20px 0 35px;
+}
+
+.bouquet {
+    position: relative;
+    width: 370px;
+    height: 490px;
+    margin: 15px auto;
+    animation: bouquetFloat 4s ease-in-out infinite;
+
+    /* 3D effect */
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+
+}
+
+@keyframes bouquetFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* FLOWERS */
+
+.flower {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    z-index: 5;
+    animation: sway 4s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+}
+
+@keyframes sway {
+    from { rotate: -4deg; }
+    to { rotate: 4deg; }
+}
+
+.flower-head {
+    position: absolute;
+    inset: 0;
+}
+
+.petal {
+    position: absolute;
+    width: 25px;
+    height: 39px;
+    left: 37px;
+    top: 9px;
+    border-radius: 50%;
+    background: var(--petal);
+    transform-origin: 13px 41px;
+    box-shadow: inset -2px -3px 4px rgba(150,80,100,.08);
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(45deg); }
+.petal:nth-child(3) { transform: rotate(90deg); }
+.petal:nth-child(4) { transform: rotate(135deg); }
+.petal:nth-child(5) { transform: rotate(180deg); }
+.petal:nth-child(6) { transform: rotate(225deg); }
+.petal:nth-child(7) { transform: rotate(270deg); }
+.petal:nth-child(8) { transform: rotate(315deg); }
+
+.flower-center {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    left: 37px;
+    top: 37px;
+    background: #dba65c;
+    border-radius: 50%;
+    z-index: 3;
+    border: 3px solid #f6d58c;
+    box-shadow: inset 0 0 0 3px #e8b968;
+}
+
+/* ROSES */
+
+.rose {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    z-index: 6;
+    animation: sway 3s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+}
+
+.rose-base {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    top: 12px;
+    left: 12px;
+    border-radius: 50%;
+    background: #e99aaa;
+    box-shadow: inset 0 0 12px #c97589;
+}
+
+.rose-petal {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    background: #f4b4bf;
+    border-radius: 50% 50% 45% 50%;
+    box-shadow: inset -3px -3px 6px rgba(170,80,100,.12);
+}
+
+.rose-petal:nth-child(1) {
+    top: 10px; left: 28px;
+}
+
+.rose-petal:nth-child(2) {
+    top: 27px; left: 10px;
+    background: #ed9eae;
+}
+
+.rose-petal:nth-child(3) {
+    top: 27px; right: 10px;
+    background: #f8c4cb;
+}
+
+.rose-petal:nth-child(4) {
+    top: 42px; left: 27px;
+    background: #d98096;
+}
+
+.rose-core {
+    position: absolute;
+    top: 28px;
+    left: 29px;
+    width: 30px;
+    height: 30px;
+    border: 7px solid #f6c0c9;
+    border-left-color: #d98196;
+    border-radius: 50%;
+    transform: rotate(-30deg);
+    z-index: 3;
+}
+
+/* STEMS */
+
+.stems {
+    position: absolute;
+    width: 100%;
+    height: 260px;
+    top: 120px;
+    z-index: 1;
+}
+
+.stem {
+    position: absolute;
+    width: 5px;
+    height: 260px;
+    background: linear-gradient(90deg,#547d57,#9fbe85);
+    border-radius: 100%;
+    bottom: 0;
+    left: 180px;
+    transform-origin: bottom;
+}
+
+.stem:nth-child(1) { transform: rotate(-35deg); }
+.stem:nth-child(2) { transform: rotate(-23deg); }
+.stem:nth-child(3) { transform: rotate(-12deg); }
+.stem:nth-child(4) { transform: rotate(0deg); }
+.stem:nth-child(5) { transform: rotate(13deg); }
+.stem:nth-child(6) { transform: rotate(25deg); }
+.stem:nth-child(7) { transform: rotate(38deg); }
+
+/* LEAVES */
+
+.leaf {
+    position: absolute;
+    width: 48px;
+    height: 22px;
+    background: linear-gradient(135deg,#a9c99b,#668d69);
+    border-radius: 100% 0 100% 0;
+    z-index: 3;
+}
+
+.leaf::after {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 1px;
+    background: #d6e3b9;
+    top: 11px;
+    left: 6px;
+    transform: rotate(-15deg);
+}
+
+.leaf.l1 { top: 215px; left: 55px; transform: rotate(25deg); }
+.leaf.l2 { top: 245px; left: 100px; transform: rotate(170deg); }
+.leaf.l3 { top: 180px; left: 240px; transform: rotate(155deg); }
+.leaf.l4 { top: 270px; left: 230px; transform: rotate(30deg); }
+.leaf.l5 { top: 300px; left: 65px; transform: rotate(180deg); }
+.leaf.l6 { top: 200px; left: 180px; transform: rotate(45deg); }
+.leaf.l7 { top: 320px; left: 160px; transform: rotate(190deg); }
+
+/* BABY'S BREATH */
+
+.baby {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    z-index: 4;
+}
+
+.baby::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 70px;
+    background: #8eaf83;
+    left: 30px;
+    top: 10px;
+    transform: rotate(20deg);
+}
+
+.baby span {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: #fffaf0;
+    border-radius: 50%;
+    border: 1px solid #f1e5df;
+    box-shadow: 0 0 5px #fff;
+}
+
+.baby span:nth-child(1) { top: 5px; left: 8px; }
+.baby span:nth-child(2) { top: 22px; left: 34px; }
+.baby span:nth-child(3) { top: 42px; left: 8px; }
+.baby span:nth-child(4) { top: 55px; left: 35px; }
+.baby span:nth-child(5) { top: 28px; left: 20px; }
+
+.baby.b1 { left: 40px; top: 145px; }
+.baby.b2 { right: 35px; top: 165px; }
+.baby.b3 { left: 140px; top: 100px; }
+
+/* LAVENDER */
+
+.lavender {
+    position: absolute;
+    width: 30px;
+    height: 120px;
+    z-index: 4;
+}
+
+.lavender::before {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 120px;
+    background: #829e76;
+    left: 15px;
+    top: 0;
+}
+
+.lavender span {
+    position: absolute;
+    width: 13px;
+    height: 23px;
+    background: #bba0d9;
+    border-radius: 80% 80% 50% 50%;
+}
+
+.lavender span:nth-child(1) { top: 0; left: 3px; }
+.lavender span:nth-child(2) { top: 15px; left: 15px; }
+.lavender span:nth-child(3) { top: 30px; left: 2px; }
+.lavender span:nth-child(4) { top: 45px; left: 15px; }
+.lavender span:nth-child(5) { top: 60px; left: 3px; }
+
+.lav1 { left: 30px; top: 115px; transform: rotate(-15deg); }
+.lav2 { right: 35px; top: 115px; transform: rotate(15deg); }
+
+/* WRAPPING PAPER */
+
+.wrapper {
+    position: absolute;
+    bottom: 10px;
+    left: 25px;
+    width: 320px;
+    height: 190px;
+    z-index: 8;
+}
+
+.wrap-back {
+    position: absolute;
+    inset: 0;
+    background: #e7c4d1;
+    clip-path: polygon(0 0,100% 0,85% 100%,50% 85%,15% 100%);
+}
+
+.wrap-left {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg,#f9e7e8,#eac9d5);
+    clip-path: polygon(0 0,50% 25%,50% 85%,15% 100%);
+}
+
+.wrap-right {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(240deg,#f8e6e7,#d9c3e7);
+    clip-path: polygon(100% 0,50% 25%,50% 85%,85% 100%);
+}
+
+.wrap-center {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,#f5d9e1,#e8c6d7);
+    clip-path: polygon(0 0,50% 25%,100% 0,85% 100%,50% 85%,15% 100%);
+    opacity: .65;
+}
+
+.wrap-decoration {
+    position: absolute;
+    z-index: 2;
+    top: 55px;
+    left: 45px;
+    color: #c58fa9;
+    font-size: 17px;
+    letter-spacing: 10px;
+}
+
+/* RIBBON */
+
+.ribbon {
+    position: absolute;
+    bottom: 105px;
+    left: 145px;
+    z-index: 12;
+}
+
+.ribbon-knot {
+    position: absolute;
+    width: 35px;
+    height: 30px;
+    background: #df8fa8;
+    border-radius: 50%;
+    left: 0;
+    top: 0;
+    border: 3px solid #f4bdc9;
+}
+
+.ribbon-left, .ribbon-right {
+    position: absolute;
+    width: 55px;
+    height: 35px;
+    background: #edb0bf;
+    border: 3px solid #d989a1;
+    border-radius: 80% 15% 80% 15%;
+    top: -8px;
+}
+
+.ribbon-left {
+    left: -45px;
+    transform: rotate(25deg);
+}
+
+.ribbon-right {
+    left: 23px;
+    transform: rotate(65deg) scaleX(-1);
+}
+
+.ribbon-tail {
+    position: absolute;
+    width: 22px;
+    height: 60px;
+    background: #df8fa8;
+    top: 22px;
+    left: 8px;
+    clip-path: polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+}
+
+.ribbon-tail.two {
+    left: 23px;
+    transform: rotate(15deg);
+}
+
+/* SPARKLES */
+
+.sparkle {
+    position: absolute;
+    color: #e8bc70;
+    font-size: 23px;
+    z-index: 10;
+    animation: sparkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: .4; transform: scale(.8) rotate(0deg); }
+    to { opacity: 1; transform: scale(1.2) rotate(25deg); }
+}
+
+.s1 { left: 0; top: 100px; }
+.s2 { right: 0; top: 80px; }
+.s3 { left: 25px; top: 320px; }
+.s4 { right: 25px; top: 300px; }
+
+/* TEXT */
+
+.flower-message {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 23px;
+    color: #b28ac7;
+    margin: 15px auto;
+}
+
+.flower-subtext {
+    font-size: 13px;
+    color: #a58c8d;
+    line-height: 2;
+    max-width: 400px;
+    margin: auto;
+}
+
+@media(max-width: 450px) {
+    .bouquet {
+        transform: scale(.85);
+        transform-origin: top center;
+        margin-bottom: -65px;
+    }
+
+    .bouquet:hover {
+        transform: scale(.85);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="decoration">🌼🌼🌼</div>
+
+    <p class="small-heading">SECOND FUCKING SURPRISE</p>
+
+    <h1>A Bouquet <span>for gay girl</span></h1>
+
+    <p class="main-message">
+       Here are some flowers to shove up your ass. I hope
+       you like it. And don't laugh at the way it spins pls. I spent so long
+       trying to make it spin.
+    </p>
+
+    <div class="bouquet-section">
+
+<div class="bouquet-spin">
+    <div class="bouquet">
+            <div class="sparkle s1">✧</div>
+            <div class="sparkle s2">✦</div>
+            <div class="sparkle s3">✧</div>
+            <div class="sparkle s4">✦</div>
+
+            <div class="stems">
+                <div class="stem"></div>
+                <div class="stem"></div>
+                <div class="stem"></div>
+                <div class="stem"></div>
+                <div class="stem"></div>
+                <div class="stem"></div>
+                <div class="stem"></div>
+            </div>
+
+            <div class="leaf l1"></div>
+            <div class="leaf l2"></div>
+            <div class="leaf l3"></div>
+            <div class="leaf l4"></div>
+            <div class="leaf l5"></div>
+            <div class="leaf l6"></div>
+            <div class="leaf l7"></div>
+
+
+            <div class="lavender lav1">
+                <span></span><span></span><span></span>
+                <span></span><span></span>
+            </div>
+
+            <div class="lavender lav2">
+                <span></span><span></span><span></span>
+                <span></span><span></span>
+            </div>
+
+            <div class="baby b1">
+                <span></span><span></span><span></span>
+                <span></span><span></span>
+            </div>
+
+            <div class="baby b2">
+                <span></span><span></span><span></span>
+                <span></span><span></span>
+            </div>
+
+            <div class="baby b3">
+                <span></span><span></span><span></span>
+                <span></span><span></span>
+            </div>
+
+            <div class="flower" style="left:130px;top:5px;--petal:#f6bdca;">
+                <div class="flower-head">
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="flower-center"></div>
+                </div>
+            </div>
+
+            <div class="flower" style="left:35px;top:75px;--petal:#f5d88c;">
+                <div class="flower-head">
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="flower-center"></div>
+                </div>
+            </div>
+
+            <div class="flower" style="right:25px;top:75px;--petal:#cbb5e7;">
+                <div class="flower-head">
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="flower-center"></div>
+                </div>
+            </div>
+
+            <div class="flower" style="left:125px;top:125px;--petal:#fff6e8;">
+                <div class="flower-head">
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="flower-center"></div>
+                </div>
+            </div>
+
+            <div class="flower" style="right:20px;top:175px;transform:scale(.7);--petal:#f3b3c5;">
+                <div class="flower-head">
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="petal"></div><div class="petal"></div>
+                    <div class="flower-center"></div>
+                </div>
+            </div>
+
+            <div class="rose" style="left:75px;top:5px;">
+                <div class="rose-base"></div>
+                <div class="rose-petal"></div>
+                <div class="rose-petal"></div>
+                <div class="rose-petal"></div>
+                <div class="rose-petal"></div>
+                <div class="rose-core"></div>
+            </div>
+
+            <div class="rose" style="right:75px;top:15px;transform:scale(.85);">
+                <div class="rose-base" style="background:#dcb5e5;"></div>
+                <div class="rose-petal" style="background:#e7c9ee;"></div>
+                <div class="rose-petal" style="background:#d8b2e5;"></div>
+                <div class="rose-petal" style="background:#efd9f3;"></div>
+                <div class="rose-petal"></div>
+                <div class="rose-core" style="border-color:#e5c6ec;"></div>
+            </div>
+
+            <div class="rose" style="left:10px;top:185px;transform:scale(.7);">
+                <div class="rose-base" style="background:#f0c2a0;"></div>
+                <div class="rose-petal" style="background:#f8d3b2;"></div>
+                <div class="rose-petal" style="background:#efb88f;"></div>
+                <div class="rose-petal" style="background:#fce0c7;"></div>
+                <div class="rose-petal"></div>
+                <div class="rose-core" style="border-color:#f8d2ad;"></div>
+            </div>
+
+            <div class="wrapper">
+                <div class="wrap-back"></div>
+                <div class="wrap-left"></div>
+                <div class="wrap-right"></div>
+                <div class="wrap-center"></div>
+                <div class="wrap-decoration">✿ · ✧ · ✿</div>
+            </div>
+
+            <div class="ribbon">
+                <div class="ribbon-left"></div>
+                <div class="ribbon-right"></div>
+                <div class="ribbon-tail"></div>
+                <div class="ribbon-tail two"></div>
+                <div class="ribbon-knot"></div>
+            </div>
+
+        </div>
+
+    </div>
+        </div>
+</div>
+
+    <p class="flower-message">
+        This is so tuff yo
+    </p>
+
+    <p class="flower-subtext">
+        I hope you like it yo
+    </p>
+
+    <a href="index.html" class="back">← Back</a>
+
+</div>
+
+</body>
+</html>

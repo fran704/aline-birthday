@@ -1,0 +1,420 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* =================================
+   GLOBAL SETTINGS
+================================= */
+
+:root {
+    --orange: #e99538;
+    --dark-orange: #d77b25;
+    --yellow: #f9d96e;
+    --light-yellow: #fff1c2;
+    --cream: #fff9df;
+    --green: #789653;
+    --dark-green: #536b38;
+    --light-green: #e6edce;
+    --white: #fffdf5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cream);
+
+    background-image:
+        radial-gradient(#f4bd58 1.5px, transparent 1.5px),
+        radial-gradient(#a8bb76 1.5px, transparent 1.5px);
+
+    background-size: 35px 35px;
+    background-position: 0 0, 17px 17px;
+
+    color: var(--dark-green);
+    font-family: 'Quicksand', sans-serif;
+    min-height: 100vh;
+    text-align: center;
+}
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.main-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+/* =================================
+   DECORATIONS
+================================= */
+
+.decoration {
+    font-size: 35px;
+    color: var(--orange);
+    margin-bottom: 20px;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.floating-decoration {
+    position: fixed;
+    font-size: 30px;
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 0;
+    animation: float 4s ease-in-out infinite;
+}
+
+.floating-decoration:nth-child(1) {
+    top: 12%;
+    left: 5%;
+}
+
+.floating-decoration:nth-child(2) {
+    top: 25%;
+    right: 7%;
+    animation-delay: 1s;
+}
+
+.floating-decoration:nth-child(3) {
+    bottom: 15%;
+    left: 7%;
+    animation-delay: 2s;
+}
+
+.floating-decoration:nth-child(4) {
+    bottom: 12%;
+    right: 5%;
+    animation-delay: 0.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(8deg);
+    }
+}
+
+/* =================================
+   HEADINGS
+================================= */
+
+.small-heading {
+    display: inline-block;
+    background: var(--light-yellow);
+    color: var(--dark-green);
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+    border: 2px dashed #e9bd57;
+}
+
+h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(45px, 8vw, 75px);
+    line-height: 1.15;
+    color: var(--orange);
+    text-shadow: 3px 4px 0 #f9d96e;
+}
+
+h1 span {
+    color: var(--orange);
+    font-style: normal;
+}
+
+/* =================================
+   PARAGRAPHS
+================================= */
+
+p {
+    color: var(--dark-green);
+}
+
+.main-message {
+    max-width: 590px;
+    margin: 25px auto 40px;
+    line-height: 2;
+    font-size: 14px;
+    color: #788653;
+    text-align: center;
+}
+
+/* =================================
+   GIFT CARDS
+================================= */
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.gift-card {
+    background: var(--light-yellow);
+    border: 3px solid #f5bd53;
+    border-radius: 25px;
+    padding: 32px 15px;
+    text-decoration: none;
+    color: var(--dark-green);
+    transition: 0.3s ease;
+    box-shadow: 0 7px 0 #e8d18a;
+}
+
+.gift-card:nth-child(2) {
+    background: var(--light-yellow);
+    border-color: var(--orange);
+}
+
+.gift-card:nth-child(3) {
+    border-color: #f5bd53;
+    box-shadow: 0 7px 0 #f5d98e;
+}
+
+.gift-card:hover {
+    transform: translateY(-9px) rotate(-2deg);
+    background: #ffe6a1;
+    box-shadow: 0 13px 20px rgba(190, 150, 70, 0.2);
+}
+
+.gift-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.gift-card:hover .gift-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.gift-card h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 25px;
+    color: var(--orange);
+    margin-bottom: 8px;
+}
+
+.gift-card:nth-child(2) h3 {
+    color: var(--orange);
+}
+
+.gift-card:nth-child(3) h3 {
+    color: var(--dark-orange);
+}
+
+.gift-card p {
+    font-size: 13px;
+    margin-bottom: 16px;
+    color: #ebaa39;
+}
+
+.gift-card span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--dark-green);
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+    border: none;
+    background: var(--orange);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 5px 0 var(--dark-orange);
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--dark-orange);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #b96821;
+}
+
+/* =================================
+   INPUTS
+================================= */
+
+input {
+    padding: 14px;
+    border: 2px solid #e8ce83;
+    border-radius: 20px;
+    outline: none;
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+    background: white;
+    color: var(--dark-green);
+}
+
+input:focus {
+    border-color: var(--orange);
+}
+
+/* =================================
+   BACK BUTTON
+================================= */
+
+.back {
+    display: inline-block;
+    margin-top: 40px;
+    text-decoration: none;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.back:hover {
+    color: var(--orange);
+    transform: translateX(-4px);
+}
+
+/* =================================
+   BIRTHDAY LETTER
+================================= */
+
+.letter {
+    background: var(--white);
+    border: 3px dashed #e9bd57;
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 8px 0 #f1dfac;
+    text-align: center;
+}
+
+.letter h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--orange);
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    font-size: 14px;
+    line-height: 2.1;
+    color: #788653;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.signature {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px !important;
+    color: var(--green) !important;
+    text-align: center !important;
+}
+
+/* =================================
+   PHOTO GALLERY
+================================= */
+
+.photo-gallery img {
+    border: 5px solid white;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px #e8d9a9;
+    transition: 0.3s;
+}
+
+.photo-gallery img:hover {
+    transform: scale(1.04) rotate(2deg);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    margin-top: 55px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+/* =================================
+   MUSIC PLAYER
+================================= */
+
+.music-player {
+    background: var(--light-yellow);
+    border: 2px solid #e9bd57;
+    border-radius: 20px;
+    padding: 15px;
+    width: fit-content;
+    max-width: 90%;
+    margin: 25px auto;
+}
+
+.music-player h3 {
+    color: var(--orange);
+    margin-bottom: 8px;
+}
+
+.music-player p {
+    color: var(--dark-green);
+}
+
+.music-player iframe {
+    display: block;
+    max-width: 100%;
+    border-radius: 12px;
+    margin: 12px auto;
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+    .main-container {
+        padding: 45px 18px;
+    }
+
+    .letter {
+        padding: 23px;
+    }
+
+    .letter h2 {
+        font-size: 26px;
+    }
+
+    .gifts {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   TEXT SELECTION
+================================= */
+
+::selection {
+    background: var(--yellow);
+    color: var(--dark-green);
+}

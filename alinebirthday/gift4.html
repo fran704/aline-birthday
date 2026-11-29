@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Wish! 🎂</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .cake-container {
+            margin: 40px auto;
+            cursor: pointer;
+            width: fit-content;
+            position: relative;
+        }
+
+        .cake {
+            position: relative;
+            width: 230px;
+            height: 150px;
+            background: #ff9dbb;
+            border-radius: 15px 15px 25px 25px;
+            border-bottom: 12px solid #e879a0;
+            margin: 55px auto 0;
+        }
+
+        .cake::before {
+            content: "";
+            position: absolute;
+            top: -25px;
+            left: 0;
+            width: 230px;
+            height: 40px;
+            background: #fff0c9;
+            border-radius: 50%;
+        }
+
+        .candles {
+            position: absolute;
+            top: -75px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+        }
+
+        .candle {
+            width: 12px;
+            height: 55px;
+            background: repeating-linear-gradient(
+                45deg,
+                #fff 0px,
+                #fff 5px,
+                #ff8eb3 5px,
+                #ff8eb3 10px
+            );
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .flame {
+            position: absolute;
+            top: -22px;
+            left: 1px;
+            width: 10px;
+            height: 19px;
+            background: #ffb52e;
+            border-radius: 50% 50% 50% 50%;
+            box-shadow: 0 0 15px #ffcf5c;
+            animation: flicker 0.6s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from { transform: scale(1) rotate(-5deg); }
+            to { transform: scale(1.12) rotate(5deg); }
+        }
+
+        .wish-box {
+            display: none;
+            margin: 25px auto;
+            max-width: 350px;
+        }
+
+        .wish-box input {
+            width: 90%;
+            padding: 12px;
+            border: 2px solid #ffb4ca;
+            border-radius: 12px;
+            font-family: inherit;
+            text-align: center;
+        }
+
+        .wish-box button,
+        .close-gift {
+            padding: 12px 22px;
+            margin: 12px;
+            border: none;
+            border-radius: 20px;
+            background: #ff9dbb;
+            color: white;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .result {
+            display: none;
+            margin: 25px auto;
+            font-size: 1.2rem;
+            color: #d66c91;
+            font-weight: bold;
+        }
+
+        .instruction {
+            margin-top: 30px;
+            color: #d66c91;
+        }
+
+        .cake.blown .flame {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Make a Wish! 🎂</h1>
+    <p class="instruction" id="instruction">
+        Make a wish before you blow out your candles! ✨
+    </p>
+
+    <div class="cake-container" id="cake-container">
+        <div class="cake" id="cake">
+            <div class="candles">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="wish-box" id="wish-box">
+        <h2>What's your wish? And you better be fucking serious or else you will die and your wish will never come true 💭</h2>
+        <input
+            type="text"
+            id="wish-input"
+            placeholder="Type your wish here."
+            maxlength="150"
+        >
+        <br>
+        <button onclick="makeWish()">Make my wish!</button>
+    </div>
+
+    <div class="result" id="result">
+        You have a feeling your wish will come true : )
+        <p>✨ Happy Birthday! ✨</p>
+    </div>
+
+    <button class="close-gift" onclick="closeGift()">
+        Close Gift
+    </button>
+
+    <script>
+        const cake = document.getElementById("cake");
+        const wishBox = document.getElementById("wish-box");
+        const wishInput = document.getElementById("wish-input");
+        const instruction = document.getElementById("instruction");
+        const result = document.getElementById("result");
+
+        let wishMade = false;
+
+        cake.addEventListener("click", function () {
+            if (wishMade) return;
+
+            instruction.style.display = "none";
+            wishBox.style.display = "block";
+            wishInput.focus();
+        });
+
+        function makeWish() {
+            const wish = wishInput.value.trim();
+
+            if (wish === "") {
+                alert("You have to make a wish first! 💗");
+                return;
+            }
+
+            wishMade = true;
+
+            // Turn off the candles
+            cake.classList.add("blown");
+
+            // Play a little birthday sound
+            playBlowSound();
+
+            wishBox.style.display = "none";
+            result.style.display = "block";
+        }
+
+        function playBlowSound() {
+            const audio = new AudioContext();
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
+
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(500, audio.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(
+                100,
+                audio.currentTime + 0.5
+            );
+
+            gain.gain.setValueAtTime(0.15, audio.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                audio.currentTime + 0.5
+            );
+
+            oscillator.connect(gain);
+            gain.connect(audio.destination);
+
+            oscillator.start();
+            oscillator.stop(audio.currentTime + 0.5);
+        }
+
+        function closeGift() {
+            localStorage.setItem("gift4Completed", "true");
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
